@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marea Café — Tostado en Barranquilla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7EF;--ink:#10222B;--muted:#4f6169;--card:#fff;--line:#e3dccb;--accent:#0F4C5C;--on:#FBF7EF;--soft:#F2E6CC;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a20;--ink:#f4ecda;--muted:#a9b8bd;--card:#14272f;--line:#26414b;--soft:#173038}}
+:root[data-theme="dark"]{--bg:#0d1a20;--ink:#f4ecda;--muted:#a9b8bd;--card:#14272f;--line:#26414b;--soft:#173038}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.6;transition:background .4s}
+h1,h2,h3{font-family:'Bricolage Grotesque','Arial Black',sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+nav b{font-family:'Bricolage Grotesque',sans-serif;font-size:22px}
+nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-size:15px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:40px 0 70px}
+h1{font-size:clamp(44px,8vw,92px);font-weight:800;letter-spacing:-.03em}
+.hero p{font-size:19px;color:var(--muted);max-width:44ch;margin:22px 0}
+.btn{display:inline-block;background:var(--accent);color:var(--on);padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:500;border:0;font-size:16px;cursor:pointer;transition:background .4s,transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cup{aspect-ratio:1;border-radius:50% 50% 46% 54%/54% 46% 54% 46%;background:var(--accent);display:grid;place-items:center;transition:background .5s;position:relative}
+.cup svg{width:68%}
+.cup span{position:absolute;bottom:8%;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;color:var(--on)}
+section{padding:60px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,5vw,48px);margin-bottom:10px}
+.sub{color:var(--muted);max-width:52ch;margin:0 0 30px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;transition:border-color .2s,transform .2s}
+.opt[aria-pressed="true"]{border-color:var(--accent);transform:translateY(-4px)}
+.opt h3{font-size:24px;margin-bottom:6px}
+.opt small{color:var(--muted);display:block}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:8px}
+.detail{margin-top:22px;background:var(--soft);border-radius:18px;padding:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.detail div b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:28px}
+.detail div span{color:var(--muted);font-size:14px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.story p{color:var(--muted);margin:0 0 14px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+input:focus-visible{outline:3px solid var(--accent)}
+#msg{margin-top:14px;min-height:24px;font-weight:500}
+footer{padding:36px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero,.story{grid-template-columns:1fr}.opts,.detail{grid-template-columns:1fr}.cup{max-width:300px}nav a{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>Marea Café</b><div><a href="#tuestes">Tuestes</a><a href="#historia">Historia</a><a href="#lista">Pedir</a></div></nav>
+<header class="hero">
+<div>
+<h1>Café con sabor a Caribe.</h1>
+<p>Granos de especialidad de Colombia, tostados cada semana en Barranquilla y enviados a tu casa en 48 horas.</p>
+<a class="btn" href="#tuestes" id="cta">Elige tu tueste</a>
+</div>
+<div class="cup" aria-hidden="true">
+<svg viewBox="0 0 120 120" fill="none" stroke="#FBF7EF" stroke-width="4" stroke-linecap="round"><path d="M22 48h62v22a26 26 0 0 1-26 26h-10a26 26 0 0 1-26-26z"/><path d="M84 54h8a10 10 0 0 1 0 20h-9"/><path d="M40 34c-5-6 5-10 0-16M58 34c-5-6 5-10 0-16M76 34c-5-6 5-10 0-16"/></svg>
+<span id="cupName">Tueste medio</span>
+</div>
+</header>
+</div>
+<div class="wrap">
+<section id="tuestes">
+<h2>Tres tuestes, un solo origen</h2>
+<p class="sub">Toca uno y mira cómo cambia su perfil. Todos vienen de fincas de la Sierra Nevada y Huila.</p>
+<div class="opts" id="opts"></div>
+<div class="detail" id="detail"></div>
+</section>
+<section id="historia" class="story">
+<h2>Del grano a tu taza, sin intermediarios</h2>
+<div>
+<p>Compramos directo a 12 familias caficultoras y pagamos un 30% por encima del precio de mercado.</p>
+<p>Tostamos en lotes pequeños de 5 kg. Cada bolsa lleva la fecha de tueste, para que sepas que tu café está fresco.</p>
+</div>
+</section>
+<section id="lista">
+<h2>Recibe el próximo lote primero</h2>
+<p class="sub">Déjanos tu correo y te avisamos cuando salga cada tueste nuevo.</p>
+<form id="f"><input id="em" type="email" placeholder="tu@correo.com" aria-label="Correo electrónico" required><button class="btn" type="submit">Avisarme</button></form>
+<div id="msg" role="status"></div>
+</section>
+<footer>Marea Café · Proyecto de demostración diseñado y desarrollado por Ethan Martínez</footer>
+</div>
+<script>
+const R=[
+{n:'Tueste claro',c:'#C58A1B',t:'Floral y cítrico. Notas de panela y mandarina.',a:'Alta',b:'Suave',k:'1.800 m'},
+{n:'Tueste medio',c:'#0F4C5C',t:'Equilibrado y dulce. Notas de cacao y caramelo.',a:'Media',b:'Medio',k:'1.600 m'},
+{n:'Tueste oscuro',c:'#5B2A1E',t:'Intenso y achocolatado. Ideal para espresso.',a:'Baja',b:'Fuerte',k:'1.400 m'}];
+const o=document.getElementById('opts'),d=document.getElementById('detail');
+function pick(i){
+const r=R[i],s=document.documentElement.style;
+s.setProperty('--accent',r.c);
+document.getElementById('cupName').textContent=r.n;
+[...o.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+d.innerHTML='<div><b>'+r.a+'</b><span>Acidez</span></div><div><b>'+r.b+'</b><span>Cuerpo</span></div><div><b>'+r.k+'</b><span>Altura de cultivo</span></div>';
+}
+R.forEach((r,i)=>{const b=document.createElement('button');b.className='opt';b.type='button';
+b.innerHTML='<h3><span class="dot" style="background:'+r.c+'"></span>'+r.n+'</h3><small>'+r.t+'</small>';
+b.onclick=()=>pick(i);o.appendChild(b)});
+pick(1);
+document.getElementById('f').onsubmit=e=>{e.preventDefault();
+document.getElementById('msg').textContent='¡Listo! Te escribiremos a '+document.getElementById('em').value+'.';e.target.reset()};
+</script>
+</body>
+</html>
